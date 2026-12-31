@@ -1,0 +1,8 @@
+{
+ "musica": null, "musica_db": -20, "efeitos_db": -5.5, "pausas_musica": [],
+ "efeitos": [
+  {"som": "batida", "em": "a1:entortou", "mais": -0.05, "db": -6},
+  {"som": "vup", "em": "b1", "mais": -0.2, "db": -12},
+  {"som": "toc", "em": "b1:pé", "mais": 0.35, "db": -8}
+ ]
+}

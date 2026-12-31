@@ -1,0 +1,14 @@
+{
+ "musica": null,
+ "musica_db": -20,
+ "efeitos_db": -5.5,
+ "pausas_musica": [],
+ "efeitos": [
+  {"som": "pop", "em": "a1:suando", "mais": -0.05, "db": -8},
+  {"som": "vup", "em": "a1:correu", "mais": -0.1, "db": -12},
+  {"som": "vup", "em": "a2", "mais": -0.2, "db": -14},
+  {"som": "batida", "em": "a2:dentro", "mais": -0.1, "db": -6},
+  {"som": "vup", "em": "b1", "mais": -0.2, "db": -14},
+  {"som": "plim", "em": "b1:gota", "mais": -0.1, "db": -8}
+ ]
+}

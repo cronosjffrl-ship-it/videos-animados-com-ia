@@ -1,0 +1,20 @@
+const _L={};const layer=(n,w,h,fn)=>{if(!_L[n]){const a=cv(w,h);fn(a.getContext('2d'),w,h);_L[n]=a}return _L[n]};
+const LO='#2E1A10';
+const vgrad=(c,x,y,w,h,st)=>{const g=c.createLinearGradient(0,y,0,y+h);st.forEach(s=>g.addColorStop(s[0],s[1]));c.fillStyle=g;c.fillRect(x,y,w,h)};
+const txt=(c,s,x,y,sz,col=LO,al='center',o={})=>{if(sz<6)return;c.save();c.font=sz+'px "Lilita One"';c.textAlign=al;c.textBaseline='alphabetic';if(o.out){c.lineJoin='round';c.strokeStyle=o.oc||LO;c.lineWidth=o.out;c.strokeText(s,x,y)}c.fillStyle=col;c.fillText(s,x,y);c.restore()};
+// números falados por extenso que aparecem em algarismo na legenda: [fala, 'como foi dito', 'como aparece']
+const NUM=(window.CUES.numeros||[]);
+const WD=(()=>{const L=CUES.words.map(w=>({...w}));for(const[l,a,b]of NUM){const q=a.split(' ');const i=L.findIndex((w,i)=>w.l===l&&q.every((x,j)=>L[i+j]&&L[i+j].w===x));if(i<0){console.log('NUM falta',a);continue}L.splice(i,q.length,{...L[i],w:b,b:L[i+q.length-1].b})}return L})();
+const LN=CUES.lines,la=k=>LN[k][0],lb=k=>LN[k][1];
+const wd=(l,w,n=0)=>{const q=WD.filter(x=>x.l===l&&x.w.toLowerCase().startsWith(w));if(!q[n])console.log('PALAVRA',l,w);return q[n]?q[n].a:la(l)};
+const SC=CUES.scenes,DUR=CUES.dur;
+const vol=(who,t)=>{const e=CUES.env[who],i=t*60,j=Math.floor(i);if(j<0||j>=e.length-1)return 0;const v=lerp(e[j],e[j+1],i-j);return clamp(v*1.15)};
+const speaking=(who,t)=>CUES.turn.some(q=>q[0]===who&&t>=q[1]-.02&&t<=q[2]+.05);
+const talk=(who,t,rest='boa')=>{if(!speaking(who,t))return rest;const v=vol(who,t);return v<.1?.13:v};
+const blinkAt=(t,ts)=>{for(const q of ts){const d=Math.abs(t-q);if(d<.09)return 1-d/.09}return 0};
+const auto=(t,seed=0)=>{const p=3.1+seed*.37,u=((t+seed*1.3)%p);return u<.16?1-Math.abs(u-.08)/.08:0};
+const shake=(t,t0,d,a)=>{const u=(t-t0)/d;if(u<0||u>1)return[0,0];const q=(1-u)*(1-u)*a;return[Math.sin(t*83)*q,Math.cos(t*97)*q]};
+const cam=(c,cx,cy,z,fn,r=0)=>{c.save();c.translate(W/2,H/2);if(r)c.rotate(r);c.scale(z,z);c.translate(-cx,-cy);fn();c.restore()};
+const rr=(x,y,w,h,r)=>{const p=new Path2D();p.roundRect(x,y,w,h,r);return p};
+const box=(c,x,y,w,h,f,l=6)=>fs(c,rr(x,y,w,h,2),f,l);
+const estrelas=(c,n,seed,h=1100)=>{const r=rng(seed);for(let i=0;i<n;i++){c.fillStyle=`rgba(255,246,220,${.35+r()*.6})`;c.fill(circ(r()*W,r()*h,1.6+r()*2.8))}};
