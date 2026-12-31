@@ -5,19 +5,28 @@ description: Cria vídeos animados narrados do zero, em Shorts e TikTok verticai
 
 # Vídeos animados com IA
 
-Este é o método de um canal brasileiro feito com o Claude: tudo é desenhado em código (sem gerador de imagem), narrado por voz de IA e montado no computador da pessoa. Sai um MP4 vertical de 1080 × 1920, com legenda e som.
+Este é o método de um canal brasileiro feito com o Claude: tudo é desenhado em código (sem gerador de imagem), narrado por voz de IA e montado na máquina em que você está rodando, que pode ser a nuvem do Claude. Sai um MP4 vertical de 1080 × 1920, com legenda e som.
 
 Fale em português do Brasil simples, a não ser que a pessoa use outro idioma. Muita gente que chega aqui nunca programou: diga o que vai fazer e o que ela precisa fazer, sem jargão.
+
+## Onde rodar
+
+**Trabalhe na sua própria máquina na nuvem**, a da sessão: ela tem terminal, e tudo aqui funciona nela. Não peça o computador da pessoa, nem para conectar um, nem para ela instalar programas. Se um comando falhar, mostre o erro real e tente outro caminho na nuvem.
+
+- **Arquivos somem quando a máquina é reciclada.** Entregue o que ficou pronto na conversa, na mesma hora. Se existir `/mnt/project-files/`, guarde lá a pasta do vídeo, sem `node_modules`. Se a sessão tiver um repositório da pessoa, pergunte antes de salvar nele.
+- **Chat comum:** serve se a execução de código estiver ligada. A rede é mais restrita, então teste cada etapa em vez de supor.
+- **Sem nenhum terminal:** faça a parte de roteiro, capa e título, e explique como abrir uma sessão na nuvem (claude.ai/code ou a aba Code do aplicativo, em plano pago).
+- **Sessão que já roda no computador da pessoa:** funciona também, mas peça o ok antes de instalar qualquer coisa.
 
 ## Começar
 
 1. **Crie a pasta do vídeo**, fora da pasta da skill: `python <pasta da skill>/scripts/novo.py nome-do-video` (ou com `--motor 3d`). Ela já vem com um exemplo curto que funciona.
 2. **Confira o que falta**, dentro da pasta: `python preparar.py`. Não muda nada, só lista.
-3. **Mostre a lista e peça o ok** antes de instalar: `python preparar.py --instalar`. Baixa Playwright com Chromium, three, numpy e pillow. O ffmpeg e o Node são instalados pela própria pessoa, com o comando que o script mostra.
+3. **Instale.** Na nuvem: `python3 preparar.py --nuvem`, sem perguntar; ele põe Playwright, three, numpy, pillow e, se faltar, o ffmpeg, e usa o Chrome que já existe. No computador da pessoa: mostre a lista, peça o ok e rode `python preparar.py --instalar`; ffmpeg e Node ela instala com o comando que o script mostra.
 4. **Prove que funciona** com o exemplo, sem gastar nada: `python tempo.py --mudo`, `python efeitos.py`, `python mixar.py`, `node quadros.js out/folha.jpg 5 0:10:1`. Olhe a imagem.
-5. **Voz:** a pessoa usa a conta e a chave dela da ElevenLabs, na variável de ambiente `ELEVENLABS_API_KEY`. Nunca peça para colar a chave na conversa nem a escreva em arquivo. Sem conta, dá para fazer tudo em rascunho mudo e gravar depois.
+5. **Voz:** a pessoa usa a conta e a chave dela da ElevenLabs. Na nuvem, a chave vai em um segredo de rede do ambiente (passos em [voz-e-som.md](references/voz-e-som.md)); no computador, na variável de ambiente `ELEVENLABS_API_KEY`. Nunca peça para colar a chave na conversa nem a escreva em arquivo. Sem conta, dá para fazer tudo em rascunho mudo e gravar depois.
 
-No Windows pode ser `py` em vez de `python`; no Mac e no Linux, `python3`. O estúdio precisa rodar comandos no computador: serve para o Claude Code. Num chat sem terminal ou sem internet, use a parte de roteiro, capa e título.
+No Windows pode ser `py` em vez de `python`; no Mac e no Linux, `python3`.
 
 ## Antes do primeiro vídeo
 

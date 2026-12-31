@@ -6,7 +6,15 @@
 - **Custo medido:** cerca de 0,44 crédito por letra. Um Short de 30 s gasta uns 200 a 300 créditos. Confira o preço e o uso comercial permitido no plano da pessoa, porque isso muda.
 - Grave só depois do roteiro aprovado, uma vez por fala. `voz.py` sem `--gravar` mostra o custo; peça o ok antes de gastar.
 - O sentido não pode depender de uma vírgula. "Você, não: mastiga!" virou "você não mastiga" quando a pausa foi cortada.
-- `transcrever.py` confere de graça, no computador, se alguma palavra foi comida.
+- `transcrever.py` confere de graça, na própria máquina, se alguma palavra foi comida.
+
+### Chave na nuvem do Claude
+A sessão na nuvem só fala com a ElevenLabs depois que a pessoa libera, uma vez:
+1. Em claude.ai/code, no navegador, abrir o ambiente para editar (a engrenagem ao lado do nome dele) e entrar em **Network secrets** > **Add secret**.
+2. Em **Allowed websites**, `api.elevenlabs.io`. Em **Custom headers**, nome `xi-api-key`, prefixo vazio e a chave como valor.
+3. Abrir uma conversa nova nesse ambiente.
+
+A chave não aparece na sessão: a rede coloca sozinha. Para o `voz.py` aceitar, rode com um valor qualquer: `ELEVENLABS_API_KEY=segredo-da-rede python3 voz.py`. No chat comum isso não existe: fique no rascunho mudo.
 
 ## Ritmo
 `tempo.py` corta as pausas internas acima de 0,12 s e acelera 1,15 vez. Para manter a pausa antes de uma piada, use `"pausas": {"a1": 0.4}` em `seq.json`. O segundo número de cada fala em `seq` é o silêncio antes dela.

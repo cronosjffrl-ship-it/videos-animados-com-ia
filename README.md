@@ -13,20 +13,24 @@ Skill gratuita para o Claude criar vídeos animados narrados, do tema ao MP4 pro
 
 ## O que você precisa
 
-- Claude Code (ele precisa rodar comandos no seu computador).
-- Python 3.9 ou mais novo, Node 18 ou mais novo e ffmpeg. A skill mostra o que falta e pede o seu ok antes de instalar os pacotes.
-- Conta na [ElevenLabs](https://elevenlabs.io) para a voz, com a sua chave. É paga à parte. Sem ela, dá para montar tudo em rascunho mudo.
+- Uma sessão do Claude na nuvem: [claude.ai/code](https://claude.ai/code) ou a aba Code do aplicativo, inclusive no celular. Pede um plano pago do Claude. **Não precisa de computador:** o Claude instala e filma na máquina dele.
+- Conta na [ElevenLabs](https://elevenlabs.io) para a voz, com a sua chave. A skill explica onde guardar. É paga à parte. Sem ela, dá para montar tudo em rascunho mudo.
 
 ## Como instalar
 
-1. Baixe [videos-animados-com-ia.zip](videos-animados-com-ia.zip).
-2. Extraia dentro da pasta de skills do Claude Code:
-   - Windows: `C:\Users\SEU-USUARIO\.claude\skills\`
-   - Mac e Linux: `~/.claude/skills/`
-3. Confira que ficou `skills/videos-animados-com-ia/SKILL.md`.
-4. Abra o Claude Code e peça: **"quero fazer um vídeo animado sobre..."**
+**Na nuvem, sem computador.** Abra uma sessão nova e mande:
 
-Testado em Linux. Windows e Mac devem funcionar, mas ainda não foram testados: se der erro, abra uma issue.
+> Instale na sua máquina na nuvem a skill de https://github.com/cronosjffrl-ship-it/videos-animados-com-ia e rode o exemplo mudo.
+
+O Claude baixa com `git clone` e roda `bash instalar.sh`. Com `bash instalar.sh --todas` entram também 20 skills de vídeo de outros autores, o Frontend Design e as Superpowers, cada uma baixada do repositório original.
+
+A máquina da nuvem é temporária. Para a skill ficar em todas as conversas, envie o [zip](videos-animados-com-ia.zip) em [claude.ai/customize/skills](https://claude.ai/customize/skills/yours). Baixe os vídeos assim que ficarem prontos.
+
+**No seu computador, se preferir.** Extraia o zip em `~/.claude/skills/` (no Windows, `C:\Users\SEU-USUARIO\.claude\skills\`). Precisa de Python 3.9, Node 18 e ffmpeg, ou mais novos.
+
+Depois é só pedir: **"quero fazer um vídeo animado sobre..."**
+
+Testado em Linux, na nuvem do Claude Code. Windows e Mac ainda não foram testados: se der erro, abra uma issue.
 
 ## Licença
 

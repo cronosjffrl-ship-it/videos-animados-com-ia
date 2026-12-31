@@ -1,4 +1,4 @@
-// abre o motor (web/) num Chromium sem janela, por um servidor local que só este computador enxerga
+// abre o motor (web/) num Chromium sem janela, por um servidor local que só esta máquina enxerga
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
 const RAIZ = __dirname, TIPO = { '.js': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.ttf': 'font/ttf', '.png': 'image/png', '.jpg': 'image/jpeg' };
 module.exports = async () => {
@@ -9,9 +9,10 @@ module.exports = async () => {
     s.setHeader('Content-Type', TIPO[path.extname(f)] || 'application/octet-stream'); fs.createReadStream(f).pipe(s);
   });
   await new Promise(r => srv.listen(0, '127.0.0.1', r));
-  // tenta o Chromium do Playwright; se ele não foi baixado, usa o Chrome ou o Edge do computador
+  // tenta o Chromium do Playwright; se ele não foi baixado, usa o Chrome que a máquina já tem (na nuvem do Claude ele costuma vir pronto)
   let b, erro;
-  for (const o of [process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {}, { channel: 'chrome' }, { channel: 'msedge' }]) { try { b = await chromium.launch(o); break; } catch (e) { erro = erro || e; } }
+  const prontos = [process.env.CHROME_PATH, '/usr/bin/google-chrome', '/usr/bin/chromium', '/opt/pw-browsers/chromium'].filter(f => f && fs.existsSync(f)).map(f => ({ executablePath: f }));
+  for (const o of [process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {}, ...prontos, { channel: 'chrome' }, { channel: 'msedge' }]) { try { b = await chromium.launch(o); break; } catch (e) { erro = erro || e; } }
   if (!b) throw erro;
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   p.on('console', m => { if (!/GPU stall|GL Driver/.test(m.text())) console.log('>', m.text()); });
