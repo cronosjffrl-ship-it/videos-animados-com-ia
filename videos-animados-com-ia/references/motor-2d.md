@@ -6,16 +6,17 @@ Cada quadro é uma função do tempo, desenhada em Canvas: `renderAt(t)`. Nada d
 | Arquivo | Para quê | Mexer? |
 |---|---|---|
 | `cena.js` | as cenas, a capa e a lista de cortes | sempre |
-| `personagem.js` | cores e emblema do apresentador | uma vez |
-| `boneco.js` | apresentador articulado e passarinho | pouco |
-| `figurantes.js` | outros personagens, `cid()` | pouco |
+| `escolha.js` | visual, paleta, quem apresenta e o tema do teste | uma vez |
+| `estilo.js` | os visuais prontos | para criar o seu |
+| `boneco.js` | apresentador montável e figurantes | pouco |
+| `icones.js` | objetos prontos e `fundo(c,t)` | acrescentar os seus |
 | `lib.js`, `base.js` | desenho, tempo, câmera | não |
 | `motor.js` | legenda e acabamento | não |
 | `cues.js` | tempos, escrito por `tempo.py` | nunca |
 
 ## Uma cena
 ```js
-X.a2=(c,t,u)=>{ cam(c,540,960,1.0+.03*u,()=>{ sala(c,t); copo(c,540,1330,1.75,t); }) };
+X.a2=(c,t,u)=>{ cam(c,540,960,1.0+.03*u,()=>{ fundo(c,t); icone(c,'grao',540,800,2,t); }) };
 const SHOTS=[[0,X.a1],[la('a2')-.12,X.a2]];
 ```
 `c` é o contexto, `t` o tempo do vídeo, `u` o tempo desde o corte. Sempre declare `SHOTS` e `X.capa`. Prenda tudo à fala, nunca a um número solto: assim a cena continua certa quando a voz de verdade chega.
@@ -30,17 +31,21 @@ const SHOTS=[[0,X.a1],[la('a2')-.12,X.a2]];
 
 Os arquivos dividem o mesmo espaço de nomes. Não crie função com nome já usado (`k`, `T`, `E`, `W`, `H`, `A`, `box`, `cam`...).
 
-## Apresentador: `CR.capi(c,{...})`
-Pés em y=300, cabeça em y=-340. Opções: `look` e `lookY` (-1 a 1), `head` (giro), `eye` (boa, choc, rindo, curioso, fecha), `mouth` (boa, choc, rindo, curioso, o, reto ou número), `blink`, `aL`/`aR` [ombro, cotovelo] em radianos, `pose` (stand, sit), `step`+`stride` (andar), `wet`, `bird` (0 ou 1), `front` (braços na frente do rosto), `holdR`/`holdL` (função que desenha o objeto na mão).
-- `CR.armTo(1,x,y)` devolve o ângulo para a mão direita alcançar um ponto; `-1` é a esquerda.
-- `mouth:talk('C',t)` mexe a boca com a voz. `blink:auto(t)` pisca sozinho.
-- Vire o rosto com `look`. Espelhar o corpo inverte o emblema.
+`web/cena.js` vem com o vídeo de teste. Para um vídeo de verdade, apague tudo e escreva as suas cenas, com cenários próprios: os quatro formatos do teste repetidos cansam.
 
-## Figurantes: `cid(c,x,y,escala,{...})`
-Origem no chão, entre os pés. `fur top pants skirt hair` (tufo, grisalho, coque, franja, boina, touca, festa, torto), `hc` (cor do cabelo), `kid:1`, `jaleco`, `avental`, `glasses`, `eye` (aberto, feliz, choc, triste, bravo, sono, fecha), `mouth` (boa, sorriso, triste, o, reto), `aL`/`aR` [x, y] da mão, `step`+`stride`, `pose` (sit, busto).
+## Cores do visual
+`ES.fundo ES.fundo2 ES.tinta ES.cores[0..3]`. Use essas cores nas suas cenas e a mudança de visual vale para tudo. `OUT` é a cor do contorno. `fs` e `tubo` já obedecem ao visual: sem contorno no papel, só contorno no neon.
+
+## Apresentador: `apresenta(c,x,y,escala,t,{...})`
+(x,y) é o chão entre os pés. Pisca, respira e mexe a boca com a voz sozinho. **Se `quem` for `null` em `escolha.js`, não desenha nada**, e a mesma cena serve sem mascote. Formas: gato, robo, coruja, monstro, pessoa, vaso. Para fixar o desenho, ponha o objeto inteiro em `quem`; para criar outro, acrescente uma forma em `cabeca` e `corpo`.
+
+Opções: `look` e `lookY` (-1 a 1), `head` (giro), `eye` (boa, choc, rindo, curioso, bravo, triste, fecha), `mouth` (boa, choc, rindo, triste, o, reto ou número), `aL`/`aR` [ombro, cotovelo] em radianos, `pose:'sit'`, `step`+`stride` (andar), `front` (braços na frente do rosto), `holdR`/`holdL` (função que desenha o objeto na mão). `CR.armTo(1,x,y)` devolve o ângulo para a mão direita alcançar um ponto, com os pés em y=300; `-1` é a esquerda.
+
+## Figurantes: `figurante(c,x,y,escala,semente,{...})`
+Uma pessoa diferente por semente, com as mesmas opções. `{forma:'robo'}` troca a forma.
 
 ## Legenda
-`window.LEGENDA={y:1590,tam:112,cor:'#F4F2EA',ativa:'#F2C95A',grandes:['g1']}`; `grandes` são falas de uma palavra em letra enorme. Número dito por extenso vira algarismo com `"numeros"` em `seq.json`.
+As cores vêm do visual. Para mudar: `window.LEGENDA={y:1590,tam:112,cor:'#FFFFFF',ativa:'#FFD400',grandes:['g1']}`; `grandes` são falas de uma palavra em letra enorme. Número dito por extenso vira algarismo com `"numeros"` em `seq.json`.
 
 ## Comandos
 `tempo.py --mudo`, `quadros.js`, `mixar.py`, `filmar.js`. Mudou `falas.json` ou `seq.json`: rode `tempo.py` de novo. No nosso teste, sem placa de vídeo, 10 s de vídeo filmaram em 26 s com 3 processos (`node filmar.js out/video.mp4 3`).

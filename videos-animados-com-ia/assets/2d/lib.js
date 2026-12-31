@@ -1,5 +1,5 @@
 // ---------- base ----------
-const W=1080,H=1920,OUT='#2A1810',CREAM='#FFF1CC';
+const W=1080,H=1920,OUT=ES.tinta;
 const PI=Math.PI,TAU=PI*2;
 const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x, lerp=(a,b,t)=>a+(b-a)*t, inv=(a,b,x)=>clamp((x-a)/(b-a));
 const E={lin:t=>t,io:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,sio:t=>.5-.5*Math.cos(PI*t),o:t=>1-Math.pow(1-t,3),i:t=>t*t*t,
@@ -22,8 +22,12 @@ function resample(pts,n){const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+
  for(let i=0;i<n;i++){const s=T*i/(n-1);while(j<L.length-2&&L[j+1]<s)j++;const u=(s-L[j])/((L[j+1]-L[j])||1);o.push([lerp(pts[j][0],pts[j+1][0],u),lerp(pts[j][1],pts[j+1][1],u)])}return o}
 function poly(pts,closed){const p=new Path2D();pts.forEach((q,i)=>i?p.lineTo(q[0],q[1]):p.moveTo(q[0],q[1]));if(closed)p.closePath();return p}
 const blob=(pts,n=8)=>poly(spline(pts,true,n),true);
-function merged(c,parts,ow=7){c.lineJoin='round';c.lineCap='round';c.strokeStyle=OUT;c.lineWidth=ow*2;for(const a of parts)c.stroke(a[0]);for(const a of parts){c.fillStyle=a[1];c.fill(a[0])}}
-function fs(c,p,f,w=6,s=OUT){if(f){c.fillStyle=f;c.fill(p)}if(w){c.strokeStyle=s;c.lineWidth=w;c.lineJoin=c.lineCap='round';c.stroke(p)}}
+// cor de preenchimento conforme o visual: nos visuais de contorno, a forma fica quase vazia, mas tapa o que está atrás
+const cheio=f=>ES.vazio&&/^#.{6}$/.test(f)&&f!==ES.fundo?mix(ES.fundo,f,ES.vazio):f;
+const borda=(f,s)=>ES.contorno==='cor'&&f&&s===OUT&&/^#.{6}$/.test(f)&&f!==ES.fundo?f:s;
+function fs(c,p,f,w=6,s=OUT){s=borda(f,s);w*=ES.linha;if(f){c.save();if(ES.sombra&&/^#/.test(f)){c.shadowColor='rgba(30,20,40,.30)';c.shadowBlur=14;c.shadowOffsetY=9}c.fillStyle=cheio(f);c.fill(p);c.restore()}if(w){c.strokeStyle=s;c.lineWidth=w;c.lineJoin=c.lineCap='round';c.stroke(p)}}
+// braço, perna, cabo: linha grossa com contorno
+function tubo(c,p,w,f){if(!(p instanceof Path2D))p=poly(p);c.lineJoin=c.lineCap='round';if(ES.linha){c.strokeStyle=borda(f,OUT);c.lineWidth=w+12*ES.linha;c.stroke(p)}c.strokeStyle=cheio(f);c.lineWidth=w;c.stroke(p)}
 function ln(c,pts,w=5,s=OUT){c.strokeStyle=s;c.lineWidth=w;c.lineJoin=c.lineCap='round';c.stroke(poly(pts))}
 function sd(c,d,w=5,s=OUT){c.strokeStyle=s;c.lineWidth=w;c.lineJoin=c.lineCap='round';c.stroke(px(d))}
 function inn(c,p,fn){c.save();c.clip(p);fn();c.restore()}

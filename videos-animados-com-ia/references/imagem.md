@@ -1,9 +1,14 @@
 # Imagem
 
 ## Estilo
-O pacote usa tinta e papel: cor chapada com 2 tons de sombra, contorno marrom que treme a 6 quadros por segundo, granulado por cima. Funciona porque parece feito à mão. O nosso dono recusou como "genérico": gente branca de cabeça redonda, mascotes brilhantes, cartaz chapado com letra gigante, cartão só com número.
+Escolha com a pessoa, pensando no nicho e em quem assiste, e mantenha o mesmo em todos os vídeos. Os visuais prontos em `web/estilo.js`: **papel** (recorte, macio), **neon** (escuro, com brilho), **pixel** (jogo antigo), **giz** (quadro de aula), **pop** (quadrinho, cores fortes), **minimal** (chapado, muito espaço), **planta** (desenho técnico). Cada um tem 3 paletas (`tinta` 0, 1 ou 2) e aceita mudança: `ajuste:{linha:1.5,cores:[...]}` em `escolha.js`. Para um visual novo, copie um e mude os campos.
 
-Um personagem fixo apresenta; os figurantes seguem o mesmo traço. Não desenhe personagem protegido por direito autoral nem use imagem de filme.
+- Troque mais do que a cor: contorno, textura, fundo e fonte juntos é que fazem um canal ser reconhecido.
+- Evite a cara de pacote pronto: cartão só com número e texto, ícone parado no meio, tudo centralizado.
+- Fonte nova: um arquivo `.woff2` de licença livre em `web/`, com o nome dela no campo `fonte`.
+
+## Quem apresenta
+Pode ser ninguém. Vídeo de objeto, mapa, comida ou número funciona só com voz e imagem. Se houver apresentador, use sempre o mesmo e deixe os figurantes no mesmo traço. Não desenhe personagem protegido por direito autoral nem use imagem de filme.
 
 ## Conferir antes de filmar tudo
 - Mão encosta no que segura. Corda e linha presas nas duas pontas. Pés no chão.

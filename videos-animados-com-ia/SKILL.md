@@ -1,11 +1,11 @@
 ---
 name: videos-animados-com-ia
-description: Cria vídeos animados narrados do zero, em Shorts e TikTok verticais, do tema ao arquivo pronto para postar. Cobre roteiro com gancho, voz na ElevenLabs, animação 2D ou maquete 3D feita em código, legenda palavra por palavra, efeitos sonoros, capa, título e tags. Use sempre que a pessoa quiser fazer um vídeo com IA, um Short, um TikTok, um canal animado, um personagem ou mascote que apresenta, ou pedir para melhorar roteiro, abertura, retenção, som ou capa de um vídeo desses, mesmo sem citar a skill.
+description: Cria vídeos animados narrados do zero, em Shorts e TikTok verticais, do tema ao arquivo pronto para postar. Cobre roteiro com gancho, voz na ElevenLabs, animação 2D ou maquete 3D feita em código, legenda palavra por palavra, efeitos sonoros, capa, título e tags. Use sempre que a pessoa quiser fazer um vídeo com IA, um Short, um TikTok, um canal animado de qualquer nicho, com ou sem mascote, ou pedir para melhorar roteiro, abertura, retenção, som ou capa de um vídeo desses, mesmo sem citar a skill.
 ---
 
 # Vídeos animados com IA
 
-Este é o método de um canal brasileiro feito com o Claude: tudo é desenhado em código (sem gerador de imagem), narrado por voz de IA e montado na máquina em que você está rodando, que pode ser a nuvem do Claude. Sai um MP4 vertical de 1080 × 1920, com legenda e som.
+Este é um método para qualquer nicho e qualquer visual, aprendido num canal brasileiro feito com o Claude: tudo é desenhado em código (sem gerador de imagem), narrado por voz de IA e montado na máquina em que você está rodando, que pode ser a nuvem do Claude. Sai um MP4 vertical de 1080 × 1920, com legenda e som.
 
 Fale em português do Brasil simples, a não ser que a pessoa use outro idioma. Muita gente que chega aqui nunca programou: diga o que vai fazer e o que ela precisa fazer, sem jargão.
 
@@ -20,7 +20,7 @@ Fale em português do Brasil simples, a não ser que a pessoa use outro idioma. 
 
 ## Começar
 
-1. **Crie a pasta do vídeo**, fora da pasta da skill: `python <pasta da skill>/scripts/novo.py nome-do-video` (ou com `--motor 3d`). Ela já vem com um exemplo curto que funciona.
+1. **Crie a pasta do vídeo**, fora da pasta da skill: `python3 <pasta da skill>/scripts/novo.py teste` (ou com `--motor 3d`). Ela já vem com um vídeo de teste curto, com assunto, visual e apresentador sorteados. Se a pessoa já disse o nicho dela, faça o teste nesse nicho: [teste.md](references/teste.md).
 2. **Confira o que falta**, dentro da pasta: `python preparar.py`. Não muda nada, só lista.
 3. **Instale.** Na nuvem: `python3 preparar.py --nuvem`, sem perguntar; ele põe Playwright, three, numpy, pillow e, se faltar, o ffmpeg, e usa o Chrome que já existe. No computador da pessoa: mostre a lista, peça o ok e rode `python preparar.py --instalar`; ffmpeg e Node ela instala com o comando que o script mostra.
 4. **Prove que funciona** com o exemplo, sem gastar nada: `python tempo.py --mudo`, `python efeitos.py`, `python mixar.py`, `node quadros.js out/folha.jpg 5 0:10:1`. Olhe a imagem.
@@ -30,7 +30,9 @@ No Windows pode ser `py` em vez de `python`; no Mac e no Linux, `python3`.
 
 ## Antes do primeiro vídeo
 
-Combine com a pessoa, numa rodada só de perguntas: sobre o que é o canal, quem apresenta, qual voz e onde vai postar. O apresentador do pacote é um modelo: mude cores e roupa em `web/personagem.js`, ou desenhe outro, porque um canal igual ao dos outros não se destaca. Guarde as decisões em `canal.md` e leia esse arquivo nos próximos vídeos.
+Combine com a pessoa, numa rodada só de perguntas: qual é o nicho, que visual ela quer, se alguém apresenta (mascote, pessoa, objeto ou ninguém), qual voz e onde vai postar. Nada disso tem padrão: **não puxe o canal dela para o estilo do teste, dos exemplos destas referências nem do canal que originou o método.** Sem apresentador é uma escolha tão boa quanto com.
+
+O visual e o apresentador ficam em `web/escolha.js`: são 7 visuais em `web/estilo.js`, com 3 paletas cada, e um boneco montável em `web/boneco.js`. São pontos de partida. Um canal que usa a peça pronta sem mudar fica parecido com outros, então ajuste cores, fonte e formas, ou desenhe do zero. Guarde as decisões em `canal.md`, copie o mesmo `escolha.js` para cada vídeo e leia esse arquivo nos próximos.
 
 ## O caminho de um vídeo
 

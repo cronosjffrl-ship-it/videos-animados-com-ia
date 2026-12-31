@@ -27,5 +27,5 @@ window.M3={canvas:R.r.domElement,
   // EXEMPLO: estado das peças
   U.uSag.value=S.entorta||0;U.uSagH.value=1.25;deitada.visible=!S.emPe;emPe.visible=!!S.emPe;
   const c=S.heroi;heroi.visible=!!c;op.userData.shadowSprites=c?[sombra]:[];
-  if(c){cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,1100,1100);cx.setTransform(1,0,0,1,550,500);CR.capi(cx,{t:S.t,...c.pose});tex.needsUpdate=true;for(const m of[heroi,sombra]){m.position.set(c.x,c.y,c.z||0);m.rotation.set(0,a,0);m.scale.setScalar(c.s||1);m.updateMatrixWorld(true)}heroi.material.uniforms.uBias.value=c.frente??.3}
+  if(c){cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,1100,1100);cx.setTransform(1,0,0,1,550,500);CR.boneco(cx,{t:S.t,...c.pose});tex.needsUpdate=true;for(const m of[heroi,sombra]){m.position.set(c.x,c.y,c.z||0);m.rotation.set(0,a,0);m.scale.setScalar(c.s||1);m.updateMatrixWorld(true)}heroi.material.uniforms.uBias.value=c.frente??.3}
   U.uNF.value.set(cam.near,cam.far);R.render(op,tr,cam)}};

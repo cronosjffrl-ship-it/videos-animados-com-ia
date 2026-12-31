@@ -1,7 +1,7 @@
 const _L={};const layer=(n,w,h,fn)=>{if(!_L[n]){const a=cv(w,h);fn(a.getContext('2d'),w,h);_L[n]=a}return _L[n]};
-const LO='#2E1A10';
+const LO=OUT;
 const vgrad=(c,x,y,w,h,st)=>{const g=c.createLinearGradient(0,y,0,y+h);st.forEach(s=>g.addColorStop(s[0],s[1]));c.fillStyle=g;c.fillRect(x,y,w,h)};
-const txt=(c,s,x,y,sz,col=LO,al='center',o={})=>{if(sz<6)return;c.save();c.font=sz+'px "Lilita One"';c.textAlign=al;c.textBaseline='alphabetic';if(o.out){c.lineJoin='round';c.strokeStyle=o.oc||LO;c.lineWidth=o.out;c.strokeText(s,x,y)}c.fillStyle=col;c.fillText(s,x,y);c.restore()};
+const txt=(c,s,x,y,sz,col=LO,al='center',o={})=>{if(sz<6)return;c.save();c.font=sz+'px Tela';c.textAlign=al;c.textBaseline='alphabetic';if(o.out){c.lineJoin='round';c.strokeStyle=o.oc||LO;c.lineWidth=o.out;c.strokeText(s,x,y)}c.fillStyle=col;c.fillText(s,x,y);c.restore()};
 // números falados por extenso que aparecem em algarismo na legenda: [fala, 'como foi dito', 'como aparece']
 const NUM=(window.CUES.numeros||[]);
 const WD=(()=>{const L=CUES.words.map(w=>({...w}));for(const[l,a,b]of NUM){const q=a.split(' ');const i=L.findIndex((w,i)=>w.l===l&&q.every((x,j)=>L[i+j]&&L[i+j].w===x));if(i<0){console.log('NUM falta',a);continue}L.splice(i,q.length,{...L[i],w:b,b:L[i+q.length-1].b})}return L})();

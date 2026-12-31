@@ -27,7 +27,7 @@ Ajuda quando mexe com a vida de quem assiste (o aniversário, a cozinha). Perigo
 
 - Fato ou "por que": 20 a 40 s, perto de 3 palavras por segundo. Silêncio só antes de piada.
 - Cada frase tem a sua imagem. Cena nova a cada 2 a 2,5 s (hipótese: um segundo estudo não confirmou).
-- Explicação de no máximo 5 a 7 s por bloco, com o personagem fazendo, não com diagrama.
+- Explicação de no máximo 5 a 7 s por bloco, com alguém ou alguma coisa fazendo na tela, não com diagrama.
 - Cada solução cria outro problema: "só que...".
 - Antes de responder uma pergunta, abra a próxima.
 - Logo depois que o gancho responde, não ponha cena calma: é onde o ritmo cai.

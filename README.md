@@ -2,13 +2,14 @@
 
 Skill gratuita para o Claude criar vídeos animados narrados, do tema ao MP4 pronto para postar. É o método que usamos para fazer os vídeos do canal **Capivara Animada**.
 
-![Quadros dos dois exemplos que vêm no pacote](exemplo.jpg)
+![Quadros de testes sorteados, cada um com um assunto e um visual](exemplo.jpg)
 
 ## O que vem
 
 - O método: tema, roteiro, abertura, retenção, voz, som, capa, título e tags, com o que foi medido separado do que ainda é palpite.
-- Um motor de animação 2D e um de maquete 3D, com um exemplo pronto em cada.
-- Um personagem modelo, para você mudar e fazer o seu.
+- Um motor de animação 2D e um de maquete 3D.
+- Um vídeo de teste diferente a cada vez: 12 assuntos, 7 visuais com 3 paletas e 6 apresentadores, ou nenhum. Diga o seu nicho e o teste sai nele.
+- Peças para criar o seu próprio visual, com ou sem mascote.
 - Ferramentas para legenda palavra por palavra, efeitos sonoros, mixagem e conferência.
 
 ## O que você precisa
@@ -20,7 +21,7 @@ Skill gratuita para o Claude criar vídeos animados narrados, do tema ao MP4 pro
 
 **Na nuvem, sem computador.** Abra uma sessão nova e mande:
 
-> Instale na sua máquina na nuvem a skill de https://github.com/cronosjffrl-ship-it/videos-animados-com-ia e rode o exemplo mudo.
+> Instale na sua máquina na nuvem a skill de https://github.com/cronosjffrl-ship-it/videos-animados-com-ia e rode o vídeo de teste. Meu nicho é ... (opcional).
 
 O Claude baixa com `git clone` e roda `bash instalar.sh`. Com `bash instalar.sh --todas` entram também 20 skills de vídeo de outros autores, o Frontend Design e as Superpowers, cada uma baixada do repositório original.
 

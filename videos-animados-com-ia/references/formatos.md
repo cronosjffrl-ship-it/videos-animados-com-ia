@@ -25,6 +25,8 @@ Exige muito mais trabalho: 7 minutos deram umas 3 horas de produção. **Medido:
 
 ## Roteiro de exemplo (30 s)
 
+É de um canal com mascote. Copie o raciocínio, não o tema nem o estilo; sem mascote, as mesmas falas funcionam com a cena no lugar dele.
+
 Título: "Cheiro forte de PISCINA não é LIMPEZA. É XIXI"
 
 | Tempo | Fala | Imagem |

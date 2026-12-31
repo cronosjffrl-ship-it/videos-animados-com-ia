@@ -1,6 +1,6 @@
 # Motor 3D
 
-Maquete de papel e nanquim, com o apresentador em 2D dentro dela. Bom para construção, cozinha e tudo que quebra. Dá mais trabalho que o 2D: comece pelo 2D se for o primeiro vídeo. Roda sem placa de vídeo.
+Maquete com traço de nanquim, com o apresentador em 2D dentro dela, se houver (`heroi` é opcional). Bom para construção, cozinha e tudo que quebra. Dá mais trabalho que o 2D: comece pelo 2D se for o primeiro vídeo. Roda sem placa de vídeo.
 
 O 3D é uma camada: `tres(c, estado)` desenha a maquete na tela, e por cima vale tudo do [motor 2D](motor-2d.md), inclusive legenda, texto e câmera. As ferramentas são as mesmas.
 
